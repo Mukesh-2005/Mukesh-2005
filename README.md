@@ -18,7 +18,7 @@ Mukesh = {
     "location"     : "Tenkasi, Tamil Nadu 🇮🇳",
     "education"    : "B.Sc Data Science @ MSU (2023–2026)",
     "email"        : "starmukesh2005@gmail.com",
-    "linkedin"     : "linkedin.com/in/mukesh-k-6899902b7/",
+    "linkedin"     : "linkedin.com/in/mksh2005",
     "github"       : "github.com/Mukesh-2005",
     
     "expertise"    : [
@@ -39,10 +39,10 @@ Mukesh = {
 
 ## 🏆 Highlights
 
-- 🤖 **Traffic Vehicle Detection** — **mAP50: 0.749** | Real-time inference (4.2ms) | 6.9x improvement
-- 🎫 **Automated Ticket Routing System** — TF-IDF + Logistic Regression NLP classifier | 80% test accuracy | production-style confidence triage
+- 🤖 **Traffic Vehicle Detection** — **mAP50: 0.749** on the validation set | 5 vehicle classes
+- 🎫 **Automated Ticket Routing System** — TF-IDF + Logistic Regression NLP classifier | 80% test accuracy | flags low-confidence tickets for a person
 - 🎓 **IBM Professional Data Science Certificate** — 12-course specialization (Coursera) ✅
-- 🎯 **End-to-End Projects** — Data prep → Model training → Production deployment
+- 🎯 **End-to-End Projects** — Data prep → Model training → API
 
 ---
 
@@ -53,15 +53,15 @@ Mukesh = {
 <td width="50%">
 
 ### 🚗 Traffic Vehicle Detection ⭐ FEATURED
-**Real-time Object Detection for Indian Traffic**
+**Object Detection for Indian Traffic**
 
-- **Model:** YOLOv8s
-- **mAP50:** 0.749 ✓
-- **Inference:** 4.2ms (real-time!)
-- **Dataset:** 1,300 perfectly balanced images
-- **Achievement:** 6.9x improvement by fixing data imbalance (6.2:1 → 1:1)
+- **YOLO11l:** mAP50 0.459, trained on 6,928 images
+- **YOLOv8s:** mAP50 0.749, trained on a smaller, cleaned set
+- **Inference:** 4.2ms per image (Tesla T4 GPU)
+- **Dataset:** images from Roboflow and IDD
+- **What I learned:** fix the data before choosing a bigger model
 
-**Performance by Class:**
+**YOLOv8s by Class:**
 - Car: 0.762 ✓
 - Bus: 0.880 ⭐ (Best)
 - Truck: 0.634
@@ -70,7 +70,7 @@ Mukesh = {
 
 **Key Learning:** Data quality > Model complexity
 
-**Tech:** YOLOv8 | PyTorch | Python | Colab
+**Tech:** YOLO11 | YOLOv8 | PyTorch | Python | Colab
 
 🔗 [GitHub Repo](https://github.com/Mukesh-2005/traffic-vehicle-detection) | [Demo Video](https://github.com/Mukesh-2005/traffic-vehicle-detection/releases) | [Writeup](https://github.com/Mukesh-2005/traffic-vehicle-detection)
 
@@ -78,14 +78,14 @@ Mukesh = {
 <td width="50%">
 
 ### 🎫 Automated Ticket Routing System ⭐ FEATURED
-**NLP Classifier — Production-Style Triage**
+**NLP Classifier with Human Review**
 
 - **Model:** TF-IDF + Logistic Regression
 - **Test Accuracy:** 80% | Macro F1: 0.79
 - **Classes:** 4 departments (Billing, Technical, HR, General)
 - **Diagnosed Failure:** Fixed an HR-class 0% recall bug by identifying vocabulary overlap and rewriting training data
 
-**Production Features:**
+**Features:**
 - Confidence-based "needs human review" threshold (0.60)
 - Keyword-based urgent/normal priority tagging
 - Interactive CLI demo for live ticket testing
@@ -104,13 +104,13 @@ Mukesh = {
 <td width="50%">
 
 ### 💬 Social Media API
-**Production-Ready REST API — 45+ Endpoints**
+**REST API — 45 Endpoints (learning project, no login yet)**
 
 - **Status:** 🟢 Live & Running
 - **URL:** https://social-media-api-ispt.onrender.com/docs
 - **Features:** Posts, comments, followers, smart feeds, trends
 - **Database:** 5-table relational schema with complex SQL
-- **Deployment:** Render (production-grade, $0 cost)
+- **Deployment:** Render free tier, demo data only
 
 **Endpoints:**
 - User management (CRUD)
@@ -119,7 +119,7 @@ Mukesh = {
 - Personalized feeds
 - Trending algorithms
 
-**Tech:** FastAPI | SQLAlchemy | SQLite | JWT | Pydantic
+**Tech:** FastAPI | SQLAlchemy | SQLite | Pydantic
 
 🔗 [GitHub Repo](https://github.com/Mukesh-2005/Social-Media-API-)
 
@@ -127,20 +127,20 @@ Mukesh = {
 <td width="50%">
 
 ### 🧬 Diabetes Risk Prediction
-**Medical Classification — 92.2% Accuracy**
+**Yes/No Classifier Served with FastAPI**
 
-- **Accuracy:** 92.2%
-- **Classes:** 7 risk categories
-- **Dataset:** 2,000+ medical records
-- **Best Model Log-Loss:** 0.427
+- **Accuracy:** 66.1% (always answering "yes" scores 62.3%)
+- **Recall:** 88.1% | **ROC-AUC:** 0.677
+- **Dataset:** 150,000 rows sampled from a 700,000-row Kaggle set
+- **Model:** Gradient Boosting, 42 features
 
 **Methodology:**
-- Compared OvA, OvO, Multinomial
-- Stratified cross-validation
+- Compared several models on the same split
+- Stratified sampling
 - Feature scaling & encoding
-- Class imbalance handling
+- Single and batch prediction endpoints
 
-**Tech:** Scikit-learn | Pandas | NumPy
+**Tech:** Scikit-learn | FastAPI | Pandas | Docker
 
 🔗 [GitHub Repo](https://github.com/Mukesh-2005/diabetes-prediction-api)
 
@@ -151,19 +151,17 @@ Mukesh = {
 <td width="50%">
 
 ### 🔐 Task Manager API
-**Role-Based Access Control**
+**Login and Private Tasks**
 
 - **Auth:** JWT token-based
 - **Security:** Password hashing
-- **Features:** CRUD, permissions, filtering
+- **Features:** CRUD, each user sees only their own tasks
 - **Database:** SQLite with ORM
 
 **Capabilities:**
 - User authentication
-- Role-based access
-- Task management
-- Priority filtering
-- Date-based sorting
+- Per-user task ownership
+- Task status and priority fields
 
 **Tech:** FastAPI | SQLAlchemy | JWT | Pydantic
 
@@ -173,7 +171,7 @@ Mukesh = {
 <td width="50%">
 
 ### 📚 Coursera Data Science Labs
-**30+ Hands-On ML Projects**
+**15 ML Lab Notebooks**
 
 - **Topics:** Supervised & Unsupervised Learning
 - **Algorithms:** Classification, Regression, Clustering
@@ -306,7 +304,7 @@ Mukesh = {
 ## 🌐 Connect With Me
 
 <div align="center">
-  <a href="https://www.linkedin.com/in/mukesh-k-6899902b7/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B" alt="LinkedIn" /></a>
+  <a href="https://www.linkedin.com/in/mksh2005"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B" alt="LinkedIn" /></a>
   <a href="https://github.com/Mukesh-2005"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="mailto:starmukesh2005@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://social-media-api-ispt.onrender.com/docs"><img src="https://img.shields.io/badge/Live_API_Demo-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="Live API Demo" /></a>
@@ -323,12 +321,12 @@ Mukesh = {
 
 | Project | Type | Performance | Status |
 |:---|:---|:---:|:---:|
-| 🚗 Traffic Vehicle Detection | Computer Vision | mAP50: 0.749 | ✅ Production |
+| 🚗 Traffic Vehicle Detection | Computer Vision | mAP50: 0.749 | ✅ Completed |
 | 🎫 Ticket Routing NLP | NLP / Text Classification | Accuracy: 80% | ✅ Completed |
-| 💬 Social Media API | Backend | 45+ Endpoints | 🟢 Live |
-| 🧬 Diabetes Prediction | Classification | Accuracy: 92.2% | ✅ Completed |
-| 🔐 Task Manager API | Backend | JWT + Role-Based | ✅ Completed |
-| 📚 Data Science Labs | Educational | 30+ Projects | ✅ Completed |
+| 💬 Social Media API | Backend | 45 Endpoints | 🟢 Demo |
+| 🧬 Diabetes Prediction | Classification | Accuracy: 66.1% | ✅ Completed |
+| 🔐 Task Manager API | Backend | JWT Login | ✅ Completed |
+| 📚 Data Science Labs | Educational | 15 Notebooks | ✅ Completed |
 
 </div>
 
